@@ -99,13 +99,20 @@ lua_ls = { enabled = false }
 marksman = { enabled = true }
 nixd = { enabled = true }
 oxfmt = { enabled = true }
-r_language_server = { enabled = true }
+r_language_server = { enabled = false }
 ruff = { enabled = true }
 rust_analyzer = { enabled = true }
 terraformls = { enabled = true }
 tsc = { enabled = true }
 stylua = { enabled = true }
 yamlls = { enabled = true }
+
+[languageServers.arity]
+enabled = true
+# ~/.cargo/bin is not always on PATH of the spawning process
+cmd = ["sh", "-c", 'exec "$HOME/.cargo/bin/arity" lsp']
+languages = ["r"]
+workspaceMarkers = ["arity.toml", "DESCRIPTION", ".git"]
 
 [languageServers.tsudoi]
 enabled = true
