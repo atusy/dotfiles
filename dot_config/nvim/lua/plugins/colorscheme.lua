@@ -80,6 +80,23 @@ end
 
 local state = {}
 
+-- The colorschemes are dark-only, but Nvim's OSC 11 detection keeps
+-- following the terminal's theme reports and would flip 'background'.
+-- It yields only to a value set from a script context, whereas colorschemes
+-- applied from scheduled callbacks set it with none (SID_LUA), which the
+-- detection takes for its own. An autocmd runs in the context it was
+-- defined in, so re-setting the option from one marks it as the user's.
+-- OptionSet is not triggered during startup, hence VimEnter.
+local function pin_background()
+	local function pin()
+		vim.o.background = "dark"
+	end
+	local group = vim.api.nvim_create_augroup("atusy.pin_background", {})
+	vim.api.nvim_create_autocmd("VimEnter", { group = group, callback = pin })
+	vim.api.nvim_create_autocmd("OptionSet", { group = group, pattern = "background", callback = pin })
+	pin()
+end
+
 local function set_styler()
 	local allow_buf_win_enter = false -- ignore first time after VimEnter
 	local augroup = vim.api.nvim_create_augroup("atusy.styler", {})
@@ -193,6 +210,7 @@ return {
 		lazy = false,
 		priority = 9999,
 		config = function()
+			pin_background()
 			require("nightfox").setup({
 				groups = {
 					all = {
