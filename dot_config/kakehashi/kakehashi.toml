@@ -69,9 +69,11 @@ enabled = true
 "textDocument/formatting" = { "priorities" = ["stylua"] }
 
 [languages.r.bridge._self.aggregation]
+"_" = { "priorities" = ["arity", "r_language_server"] }
 "textDocument/formatting" = { "priorities" = ["air"] }
 
 [languages._.bridge.r.aggregation]
+"_" = { "priorities" = ["arity", "r_language_server"] }
 "textDocument/formatting" = { "priorities" = ["air"] }
 
 [languages._]
@@ -99,7 +101,7 @@ lua_ls = { enabled = false }
 marksman = { enabled = true }
 nixd = { enabled = true }
 oxfmt = { enabled = true }
-r_language_server = { enabled = false }
+r_language_server = { enabled = true, languages = ["r"] }
 ruff = { enabled = true }
 rust_analyzer = { enabled = true }
 terraformls = { enabled = true }
