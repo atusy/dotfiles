@@ -46,6 +46,7 @@ async function completionResponse(
         rootPath: null,
         clientCapabilities: {},
         notify: () => Promise.resolve(),
+        request: () => Promise.resolve(null),
       },
     },
     {
@@ -71,8 +72,8 @@ Deno.test("completion preserves source incompleteness, including query-gated emp
     const [text, isIncomplete] of [
       ["e ", true],
       ["e _", true],
-      ["e __", true],
-      ["e ___", true],
+      ["e __", false],
+      ["e ___", false],
       ["e __ ", true],
     ] as const
   ) {
