@@ -12,7 +12,13 @@ BEHAVIOR = What inputs are ACCEPTED
          + What errors are RAISED (and when)
 ```
 
-**If tests pass before and after, it was structural. If they fail, you changed behavior.**
+**Tests are evidence, not proof.** They only cover the behavior they check:
+
+- A failure is a warning sign: either behavior changed, or the test depends on
+  internal structure. Find out which before continuing
+- A pass only shows that the tested behavior still holds
+- When the code is untested, add a test for its current behavior first, or check
+  its callers against the contract above
 
 ## Structural vs Behavioral Changes
 

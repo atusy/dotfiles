@@ -1,9 +1,17 @@
 ---
 name: tidying
-description: Guide structural code improvements using Kent Beck's Tidy First methodology. Use when seeing messy code, before making behavioral changes, after completing features, documenting deferred cleanup, or discussing when to clean up code.
+description: Guide structural code improvements using Kent Beck's Tidy First methodology. Use when messy code gets in the way of a change, before making behavioral changes, after completing features, documenting deferred cleanup, or discussing when to clean up code.
 ---
 
 # INSTRUCTIONS
+
+## Purpose
+
+Tidying makes the next behavioral change easier to understand, make, and
+review. It is an investment, not a duty: tidy when you can name the change it
+helps. Messy code that nobody needs to change can stay messy.
+
+## Overview
 
 Apply Kent Beck's "Tidy First?" philosophy: small, safe structural changes that improve code without changing behavior. Tidying is separate from feature work and gets its own commits.
 
@@ -12,32 +20,33 @@ Apply Kent Beck's "Tidy First?" philosophy: small, safe structural changes that 
 
 ## Core Principle
 
-> "Tidying is a special kind of refactoring... tidying is small, and you never need to tidy."
+Tidying is a small, optional kind of refactoring.
 
 Tidyings are:
-- **Small**: Minutes, not hours
+- **Small**: One kind of change, easy to review at a glance and easy to revert
 - **Safe**: Structure only, no behavior change
 - **Optional**: You choose when (or if) to tidy
 - **Separate**: Own commits, distinct from behavioral changes
 
-## The Three Timings
+## The Four Timings
 
 | Timing | Trigger | Flow |
 |--------|---------|------|
-| **Tidy First** | Code is hard to change | `/tidy:first` → `refactor:` commit → behavioral change → `feat:/fix:` commit |
-| **Tidy After** | Feature revealed better structure | behavioral change → `feat:/fix:` commit → `/tidy:after` → `refactor:` commit |
+| **Tidy First** | Code is hard to change | tidy (see Tidy First) → `refactor:` commit → behavioral change → `feat:/fix:` commit |
+| **Tidy After** | Feature revealed better structure | behavioral change → `feat:/fix:` commit → tidy (see Tidy After) → `refactor:` commit |
 | **Tidy Later** | Tidying too big or off-focus | Note opportunity → backlog/TODO → continue current work |
+| **Tidy Never** | No foreseeable change would benefit | Leave it alone, no note needed |
 
 ## Decision Framework
 
 ```
 1. Does this code need to change for my current task?
-   No  → Tidy Later (or never)
+   No  → Tidy Never, or Tidy Later if you can name a future change it helps
    Yes ↓
 2. Would tidying make my change easier/safer?
    No  → Make behavioral change, consider Tidy After
    Yes ↓
-3. Is the tidying small (< 15 minutes)?
+3. Is the tidying small (one kind of change, easy to review and revert)?
    No  → Tidy Later, make behavioral change anyway
    Yes → Tidy First, then make behavioral change
 ```
