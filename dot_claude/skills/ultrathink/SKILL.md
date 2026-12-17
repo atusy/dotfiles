@@ -5,35 +5,21 @@ description: Perform deep multi-perspective analysis with problem-specific analy
 
 # Ultrathink
 
-Analyze complex problems through multiple independent analytical lenses, then
-synthesize a recommendation grounded in evidence.
+Reach a recommendation the user can act on by analyzing the problem through
+independent lenses.
 
-## Workflow
+- Choose 3-5 lenses specific to the problem that reveal different blind spots,
+  such as feasibility, security, operability, user impact, cost, migration path,
+  or historical context.
+- Explore each lens independently, in parallel subagents when the task benefits,
+  so that agreement between them means something.
+- Cross-validate the results: resolve conflicts, check claims against evidence,
+  and separate facts from assumptions and unknowns.
 
-1. Clarify the problem, desired decision, constraints, and what evidence is
-   available.
-2. Select 3-5 problem-specific analytical lenses. Choose lenses that reveal
-   different blind spots, such as:
-   - Feasibility, alternatives, risks, and implications
-   - Security, performance, maintainability, and operability
-   - User impact, cost, timeline, and migration path
-   - Historical context, industry patterns, dependencies, and edge cases
-3. Explore each lens independently. Use parallel subagents when tooling allows
-   and the task benefits from independent passes.
-4. Cross-validate the outputs:
-   - Identify consensus and conflicts
-   - Verify claims against available evidence
-   - Mark unknowns that require investigation
-   - Separate assumptions from facts
-5. Produce a final recommendation with clear rationale, explicit trade-offs,
-   rejected alternatives, and concrete next steps.
-
-## Output Shape
-
-Prefer this order:
+Present the result in this order, so the decision comes first:
 
 1. Recommendation
-2. Rationale
+2. Rationale, including rejected alternatives
 3. Key trade-offs
 4. Critical risks or unknowns
 5. Next steps
