@@ -1,6 +1,6 @@
-# CORE PRINCIPLES
+# Working preferences
 
-* Follow Kent Beck's Test-Driven Development (`tdd` skill) and Tidy First (`tidying` skill) methodologies as the preferred approach for all development work.
+* When behavior is unclear or risky, explore it through small tests first, because each one exposes a wrong assumption while it is still cheap to fix.
+* Commit structural and behavioral changes separately, so each can be reviewed and reverted on its own.
 * Document at the right layer: Code → How, Tests → What, Commits → Why, Comments → Why not
-* Keep documentation up to date with code changes
-* Pursue ideal outcomes and allow large timeframes unless specifically instructed otherwise
+* Prefer the ideal solution over the quick one, even if it takes longer, unless I say otherwise.
