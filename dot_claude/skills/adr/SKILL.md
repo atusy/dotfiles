@@ -3,60 +3,32 @@ name: adr
 description: Manage Architecture Decision Records and ADR-aligned development. Use when user says "we should use", "let's go with", asks "why did we choose X?", implements a feature that may have an ADR, updates ADR status, or needs to check alignment with existing decisions.
 ---
 
-# INSTRUCTIONS
+# Architecture Decision Records
 
-Manage Architecture Decision Records (ADRs) throughout their lifecycle: read existing decisions, write new ones, and ensure development aligns with documented decisions.
+Keep a record of why decisions were made, and keep development aligned with it.
 
-- **Template**: See `template.md` for the MADR structure (status, context, drivers, options, consequences)
-- **Operations**: See `operations.md` for directory discovery, naming conventions, commit integration, deprecation (`_` prefix), and ADR-aligned development workflow
-- **Queries**: See `queries.md` for finding ADRs by topic, status, or relationship
+## Files
 
-## Modes
+- Use the project's existing ADR directory: `docs/adr/`, `docs/ADR/`,
+  `doc/adr/`, `doc/architecture/decisions/`, `adr/`, or `ADR/`. If there is
+  none, create `docs/ADR/`.
+- Follow the naming of the existing ADRs. If there are none, use
+  `YYYYMMDD-HHMMSS-slug.md`.
+- When an ADR is deprecated or superseded, update its status and `git mv` it to
+  the same name with a `_` prefix. That sorts inactive ADRs apart from active
+  ones while keeping their history.
 
-### Read Mode
-**Trigger**: "why did we choose X?", "what's our approach to Y?", "is there an ADR for Z?"
+## Writing
 
-1. Discover ADR directory (see `operations.md`)
-2. Search for relevant ADRs by keyword/topic
-3. Summarize the decision and its rationale
-4. Note if the ADR is active, deprecated, or superseded
+Use `template.md`. Check for an existing ADR on the topic first, because the new
+one may need to supersede it. Ask the user about drivers and options you cannot
+infer instead of inventing them.
 
-### Write Mode
-**Trigger**: "we should use", "let's go with", "I've decided to", trade-off discussions
+## Developing against ADRs
 
-1. Check for existing ADRs on the topic (may need to supersede)
-2. Gather information through clarifying questions
-3. Draft ADR using `template.md`
-4. Save and commit (amend later if needed)
-
-### ADR-Aligned Development Mode
-**Trigger**: Implementing features, making architectural changes, deviating from existing patterns
-
-1. **Before implementation**: Check for relevant ADRs
-2. **During implementation**: Reference ADR in commits
-3. **On completion**: Update ADR status (proposed → accepted)
-4. **On deviation**: Create superseding ADR, deprecate old one with `_` prefix
-
-## Quality Checklist
-
-Before finalizing an ADR:
-
-- [ ] Title clearly states the decision (not the problem)
-- [ ] Context explains WHY this decision is needed now
-- [ ] At least 2 options were genuinely considered
-- [ ] Decision drivers link to actual project constraints
-- [ ] Consequences include both positive AND negative impacts
-- [ ] Confirmation section describes how to validate the decision
-
-## Anti-Patterns
-
-- **Decision without options**: Always document alternatives considered
-- **Vague consequences**: Be specific about trade-offs
-- **Missing "why"**: The ADR should answer "why this, why now"
-- **Orphan ADRs**: Link to related ADRs when relevant
-- **Stale ADRs**: Update status when implemented or superseded
-- **Undocumented deviation**: If you deviate from an ADR, create a new one
-
-## Reference
-
-Based on [MADR - Markdown Architectural Decision Records](https://adr.github.io/madr/) (Version 4.0, 2024)
+- Before implementing, look for active ADRs in the area and follow their
+  constraints. Mention the ADR in the commits that implement it.
+- When the implementation is complete, change the status from proposed to
+  accepted.
+- If the implementation has to deviate, write a new ADR that supersedes the old
+  one, and commit both changes together so the record never contradicts itself.
