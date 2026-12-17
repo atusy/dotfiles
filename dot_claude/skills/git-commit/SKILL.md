@@ -44,8 +44,8 @@ Use Conventional Commits 1.0.0:
 
 Common types:
 
-- `fix:` bug fix
-- `feat:` user-visible feature
+- `fix:` bug fix only: behavior that was broken or contradicted its intent
+- `feat:` new or improved user-visible behavior
 - `build:` build system or dependency change
 - `chore:` maintenance without production-code behavior
 - `ci:` CI configuration
@@ -54,6 +54,11 @@ Common types:
 - `refactor:` structural change without behavior change
 - `perf:` performance improvement
 - `test:` adding or correcting tests
+
+Choose `fix:` only when you can name the bug: what was supposed to happen, and
+what happened instead. If the old behavior worked as intended and the change
+makes it better (a nicer default, clearer output, an extra case supported), use
+`feat:`, even when the request was worded as "fix this".
 
 Use `feat!:` or `fix!:` for breaking changes. If behavior changes, do not label
 the commit as `refactor:`, `style:`, `docs:`, or `chore:`.
