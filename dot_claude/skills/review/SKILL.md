@@ -16,6 +16,10 @@ the resulting findings against the actual artifacts.
    maintainability, compatibility, documentation drift, operations, and bot
    anticipation.
 3. Run reviewers independently and in parallel when tooling allows subagents.
+   Choose each reviewer's model to fit its task: a cheaper model for
+   mechanical sweeps, the session's model for subtle reasoning such as
+   concurrency or security. Keep the fact-check in step 5 on the session's
+   model.
 4. Ask each reviewer for concrete findings with file and line references,
    severity, impact, and suggested fix.
 5. Fact-check every finding before reporting it:
