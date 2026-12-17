@@ -5,36 +5,25 @@ description: Run a strict multi-perspective review with fact-checked findings. U
 
 # Review
 
-Create a review report by combining independent perspectives and then verifying
-the resulting findings against the actual artifacts.
+Report findings the user can act on, gathered from independent perspectives and
+verified against the actual artifacts.
 
-## Workflow
+- Choose about 10 perspectives that fit the work, such as correctness, tests,
+  security, performance, concurrency, UX, maintainability, compatibility,
+  documentation drift, operations, and what review bots would flag.
+- Run one reviewer per perspective, in parallel subagents when available, so
+  they do not anchor on each other.
+- Choose each reviewer's model to fit its task: a cheaper model for mechanical
+  sweeps, the session's model for subtle reasoning such as concurrency or
+  security.
+- Ask for file and line references, severity, impact, and a suggested fix.
+- Fact-check every finding on the session's model before reporting it, because
+  this step decides what the user sees. Read the cited code, confirm that the
+  behavior is reachable or the risk credible, refute false positives with
+  evidence, and merge duplicates.
 
-1. Define the review target, scope, and base comparison when relevant.
-2. Choose approximately 10 independent review perspectives that fit the work.
-   Examples: correctness, tests, security, performance, concurrency, UX,
-   maintainability, compatibility, documentation drift, operations, and bot
-   anticipation.
-3. Run reviewers independently and in parallel when tooling allows subagents.
-   Choose each reviewer's model to fit its task: a cheaper model for
-   mechanical sweeps, the session's model for subtle reasoning such as
-   concurrency or security. Keep the fact-check in step 5 on the session's
-   model.
-4. Ask each reviewer for concrete findings with file and line references,
-   severity, impact, and suggested fix.
-5. Fact-check every finding before reporting it:
-   - Read the cited code or artifact directly
-   - Confirm the behavior is reachable or the risk is credible
-   - Refute false positives with evidence
-   - Merge duplicate findings
-6. Produce the final report with findings first, ordered by severity, followed
-   by open questions and a brief summary.
+## Report
 
-## Reporting Rules
-
-- Lead with actionable findings, not praise or broad summaries
-- Include file and line references for code findings
-- State when no actionable findings remain
-- Keep speculative concerns out of the final report unless they are explicitly
-  framed as open questions
-- Distinguish confirmed issues from recommendations
+Lead with findings ordered by severity, then open questions, then a brief
+summary. Distinguish confirmed issues from recommendations, and put speculative
+concerns only under open questions. If nothing actionable remains, say so.
