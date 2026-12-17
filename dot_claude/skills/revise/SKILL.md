@@ -5,7 +5,7 @@ description: Run the full multi-stage review pipeline on the current branch — 
 
 # Revise: staged review pipeline until convergence
 
-Goal: converge each review stage BEFORE advancing. The local stages are where
+Goal: converge each review stage before advancing. The local stages are where
 problems must die — the PR-bot stage should find nothing new.
 [references/pr-blind-spots.md](references/pr-blind-spots.md) catalogs, from
 ~1,650 fixed PR-stage findings, exactly what local review historically
@@ -18,9 +18,9 @@ missed; stage 1 must cover its passes so convergence happens locally.
    commit hashes, and the final summary reads `<start-ref>..HEAD`.
 1. **`/review`** (subagent-orchestrated multi-perspective review + fact-check).
    Repeat until no actionable findings.
-2. **`codex exec review`**. Repeat (`codex exec resume` on the SAME session)
-   until it answers "no comments to provide" — then request one FRESH review
-   in a NEW session (no thread carryover) and converge that too.
+2. **`codex exec review`**. Repeat (`codex exec resume` on the same session)
+   until it answers "no comments to provide" — then request one fresh review
+   in a new session (no thread carryover) and converge that too.
 3. **Create the PR** (or push to the existing one).
 4. Bot PR review. Fix/refute, re-request until a round produces zero
    new actionable comments. Triage bot comments against the
@@ -38,8 +38,8 @@ missed; stage 1 must cover its passes so convergence happens locally.
 
 ## Universal rules (every stage)
 
-- **One commit per finding**, each passing the project's quality gate; use the
-  `git-commit` skill for the mechanics. A review round is NOT a commit unit:
+- **One commit per finding**, each passing the project's quality gate and
+  following the `git-commit` skill. A review round is not a commit unit:
   nine findings answered in one round are nine commits, even when they all
   touch the same file — stage by hunk. Only genuinely overlapping fixes (two
   findings on the same sentence or expression) collapse into one commit, whose
@@ -71,7 +71,7 @@ missed; stage 1 must cover its passes so convergence happens locally.
   say why in a code comment so the next round doesn't re-flag it.
 - Report outcomes faithfully in thread replies: name the commit hash.
 
-## Stage 1 — /review (kill everything here)
+## Stage 1 — /review
 
 Invoke the `review` skill (orchestrator subagent + ~10 parallel
 single-perspective reviewers + a fact-check pass that reads the actual code
@@ -79,15 +79,15 @@ before reporting). Give the orchestrator the branch, base, changed files, and
 per-file perspective assignments.
 
 Read [references/pr-blind-spots.md](references/pr-blind-spots.md) first and
-assign its high-yield passes as DEDICATED single-perspective reviewers, each
-sweeping the ENTIRE diff for one class (doc/comment truth, hot-path perf,
+assign its high-yield passes as dedicated single-perspective reviewers, each
+sweeping the entire diff for one class (doc/comment truth, hot-path perf,
 concurrency interleavings, error-path audit, test quality, untrusted input —
 plus whichever remaining passes the diff touches). Historically these
 classes account for ~75% of what escaped to the PR stage; holistic reviewers
 sample, dedicated sweeps don't.
 
 Beyond those and the change-specific perspectives (concurrency, cancellation,
-caching, protocol conformance…), ALWAYS include one reviewer running the
+caching, protocol conformance…), always include one reviewer running the
 **review checklist** below:
 
 ### Review checklist
@@ -114,8 +114,8 @@ caching, protocol conformance…), ALWAYS include one reviewer running the
 - **Cancellation granularity**: a cancel checkpoint "per phase" when the loop
   body inside the phase is the expensive unit → per-iteration checkpoint.
 - **Test-contract mismatches**: tests that bypass the real key/fold/contract
-  (raw hash where the API means a folded hash) — fix the test AND add the
-  discriminating assertion (the wrong key must MISS).
+  (raw hash where the API means a folded hash) — fix the test and add the
+  discriminating assertion (the wrong key must miss).
 - **Order-insensitive test fixtures**: if the bug being pinned is an
   index/pairing bug, the fixture must interleave, not append, or the old bug
   passes the test.
@@ -127,7 +127,7 @@ you don't re-investigate them.
 ## Stage 2 — codex exec review
 
 Run `codex exec review` in the branch's worktree with a custom prompt containing:
-branch + base, instruction to run `git diff base...HEAD` AND read the actual
+branch + base, instruction to run `git diff base...HEAD` and read the actual
 files at HEAD, a summary of the change set,
 and a note of what stage-1 already found/fixed ("you are the second
 independent reviewer — look for what they missed"). Ask it to answer
@@ -150,11 +150,11 @@ custom prompt; do not combine the prompt with `--base`.
   session** (a new `codex exec review` invocation, no session carryover): a continued thread is
   anchored to its own earlier findings and verifies your fixes rather than
   re-sweeping, so blind spots survive it. Prompt the fresh session as a
-  first-time reviewer of the full diff (do NOT enumerate what earlier rounds
+  first-time reviewer of the full diff (do not enumerate what earlier rounds
   found — that would re-anchor it; at most note the branch has been through
   local review so it hunts for what was missed).
 - If the fresh session finds something: fix and use `codex exec resume` on
-  that session until clean, then fresh-session again. Converged when a FRESH
+  that session until clean, then fresh-session again. Converged when a fresh
   session answers "no comments to provide" on its first response.
 - codex findings are usually real (it reads code paths, not patterns) — expect
   design-level items like "this wait isn't observable by supersession" or
