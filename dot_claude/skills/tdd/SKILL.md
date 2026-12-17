@@ -1,23 +1,47 @@
 ---
 name: tdd
-description: Guide Test-Driven Development using Kent Beck's Red-Green-Refactor cycle. Use when writing tests, implementing features via TDD, entering RED/GREEN/REFACTOR phase, or following plan.md test instructions.
+description: Guide Test-Driven Development using Kent Beck's Red-Green-Refactor cycle to investigate the spec and design in small, confident steps. Use when writing tests, implementing features via TDD, exploring an unclear spec through examples, entering RED/GREEN/REFACTOR phase, or following plan.md test instructions.
 ---
 
 # INSTRUCTIONS
 
+## Purpose
+
+TDD investigates the spec and the design in small, confident steps. Each cycle
+turns one assumption into an executable example and shows what to try next.
+
+The workflow below serves this purpose. A cycle that teaches nothing is a sign to
+pick a different test, even if every phase was followed.
+
+## Workflow
+
 Follow Kent Beck's TDD and Tidy First principles using the following workflow. None of the phases can be skipped.
 
-1. **RED** - Write ONE small failing test
-2. **GREEN** - Make minimal behavioral change, then commit
-3. **REFACTOR** - Improve structure without changing behavior, commit each step
-
-## Workflow Pattern
+1. **LIST** - List expected behaviors and pick the next one to learn from
+2. **RED** - Write ONE small failing test
+3. **GREEN** - Make minimal behavioral change, then commit
+4. **REFACTOR** - Improve structure without changing behavior, commit each step
+5. **REVISE** - Update the list with what the cycle taught you, then repeat
 
 ```
-RED → GREEN → commit → REFACTOR (commit each) → satisfied? ──yes──→ done
- ↑                                                  │
- └───── no (more behavior needed OR triangulate) ───┘
+test list → RED → GREEN → commit → REFACTOR (commit each) → revise list → empty? ──yes──→ done
+             ↑                                                              │
+             └────────────── no (pick next item OR triangulate) ────────────┘
 ```
+
+## Test List
+
+Before the first RED, list the behaviors you expect, including edge cases and
+open questions. The list is provisional: do not turn it all into tests up front.
+
+- Pick the item that teaches you something AND that you are confident you can
+  make pass. If no item qualifies, split one into something smaller
+- After each cycle, revise the list: add discoveries, drop what became
+  irrelevant, reorder
+- Treat a surprising pass or failure as a wrong assumption. Understand it
+  before moving on
+- Ask the user when the spec is ambiguous. Do not settle it silently in an
+  assertion
 
 ## RED Phase
 
@@ -60,4 +84,4 @@ pattern selection and workflow mechanics.
 - Run tests after every small refactoring
 - Commit each successful structural change separately
 
-Start another RED phase when more behavior is needed.
+Then revise the test list. Start another RED phase while items remain.
