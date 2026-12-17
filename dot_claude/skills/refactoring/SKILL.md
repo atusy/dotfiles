@@ -3,43 +3,21 @@ name: refactoring
 description: Guide code refactoring using Martin Fowler's catalog of behavior-preserving transformations. Use during TDD REFACTOR phase, when code smells are detected (duplication, long methods, feature envy), when discussing structural improvements, or before behavioral changes (Tidy First).
 ---
 
-# Refactoring Skill
+# Refactoring
 
-Apply behavior-preserving transformations to improve quality of any codes, including tests.
+Improve the structure of code, tests included, without changing what it does.
 
-## Core Principle
+- Start from passing tests, because without them a behavior change goes
+  unnoticed.
+- Apply one pattern at a time, run the tests, and commit when green. If they
+  fail, revert instead of debugging forward, since the step was small enough to
+  redo.
+- If you find a bug, leave it out of the refactoring and write a failing test
+  for it first, so the fix gets its own behavioral commit.
+- In a library, treat exported names, signatures, default values, and module
+  paths as frozen, because callers you cannot see depend on them. In an
+  application you can change them along with every caller. When a project is
+  both, apply the library rule only to the library part.
 
-> "Refactoring is a disciplined technique for restructuring an existing body of code, altering its internal structure without changing its external behavior." — Martin Fowler
-
-## Structural Changes Only
-
-**Allowed:**
-- Renaming for clarity
-- Extracting functions/methods
-- Removing duplication
-- Simplifying expressions
-- Moving files/modules between directories
-- Reorganizing module boundaries
-
-**NOT allowed:**
-- Adding new functionality
-- Fixing bugs (if you find one, write a failing test first)
-- Changing observable behavior in any way
-
-See `library-application-criteria.md` for public API constraints (libraries vs applications).
-
-## Refactoring Workflow
-
-1. **Ensure tests pass** (you need a safety net)
-2. **Identify ONE smell** to address
-3. **Choose appropriate pattern** from `patterns.md`
-4. **Apply mechanically** in small steps
-5. **Run tests after each step**
-6. **Commit when green**
-
-## Safety Rules
-
-- **Never refactor with failing tests**
-- **One pattern at a time**
-- **Commit after each successful refactor**
-- **Revert immediately if tests fail**
+See `patterns.md` for patterns that are easy to miss, especially in tests and
+right after GREEN.
