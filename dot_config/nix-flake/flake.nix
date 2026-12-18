@@ -93,6 +93,13 @@
 
           system.primaryUser = darwinUser;
 
+          # Key-only SSH. KbdInteractiveAuthentication must also be off because
+          # macOS sets UsePAM yes, and PAM keyboard-interactive accepts passwords.
+          services.openssh.extraConfig = ''
+            PasswordAuthentication no
+            KbdInteractiveAuthentication no
+          '';
+
           system.defaults.dock = {
             autohide = true;
             autohide-delay = 0.0;
