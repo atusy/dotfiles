@@ -145,6 +145,7 @@ in
     "dnsmasq" # remains here to solve *.localhost by https://zenn.dev/lambdalisue/scraps/db98eb60fa9d21
   ];
   aarch64-darwin-casks = [
+    "antigravity"
     "calendrop-app/tap/calendrop"
     "docker-desktop"
     "firefox" # pkgs or brewCasks works, but without firefox as terminal command
