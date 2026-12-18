@@ -130,6 +130,7 @@ in
 
   # Installed through system.appIdentity.apps to preserve macOS permissions.
   aarch64-darwin-apps = [
+    pkgs.felis
     pkgs.kitty
 
     # https://github.com/BatteredBunny/brew-nix

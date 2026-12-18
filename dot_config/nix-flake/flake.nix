@@ -33,6 +33,10 @@
       url = "github:BatteredBunny/brew-api";
       flake = false;
     };
+    felis = {
+      url = "git+https://git.natsukium.com/felis-terminal/felis";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -53,6 +57,11 @@
         inputs.neovim-nightly-overlay.overlays.default
         inputs.fenix.overlays.default
         inputs.brew-nix.overlays.default
+        # Not inputs.felis.overlays.default, which leaves the revision that the
+        # binaries report as "unknown".
+        (final: _prev: {
+          felis = inputs.felis.packages.${final.stdenv.hostPlatform.system}.felis;
+        })
       ];
       darwinConfiguration =
         { pkgs, ... }:
