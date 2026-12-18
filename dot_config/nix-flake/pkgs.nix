@@ -155,7 +155,6 @@ in
     "macskk" # pkgs.macskk fails to setup input source
     "r-app" # pkgs.brewCasks.r does not exist and pkgs.brewCasks.r-app fails to start
     "spotify" # pkgs.brewCasks.spotify fails to start
-    "thaw"
   ];
   fonts = [
     pkgs.ibm-plex
