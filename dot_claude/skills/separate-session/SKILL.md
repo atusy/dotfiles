@@ -15,9 +15,8 @@ changes, and progress yourself instead of sending them to `claude attach`.
 
 ## Before starting
 
-- If there are several tasks, propose the split and wait for a go-ahead. Run at
-  most three at a time, and never two that touch the same files: integrating
-  the results is the bottleneck.
+- If there are several tasks, propose the split and wait for a go-ahead. Never
+  run two that touch the same files, because their results are hard to integrate.
 - The session moves to its own worktree before it edits, and uncommitted changes
   do not come along. If the task depends on them, ask the user how to proceed
   rather than committing or stashing them yourself.
