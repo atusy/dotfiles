@@ -3,15 +3,10 @@
 Use this structure for all ADRs:
 
 ```markdown
-# [Short Title of Solved Problem and Solution]
-
-|                     |                                                                        |
-| ------------------- | ---------------------------------------------------------------------- |
-| **Status**          | [proposed \| accepted \| deprecated \| superseded by [ADR-XXXX](link)] |
-| **Date**            | YYYY-MM-DD                                                             |
-| **Decision-makers** | [list names or roles]                                                  |
-| **Consulted**       | [list or link to consultation]                                         |
-| **Informed**        | [list stakeholders to inform]                                          |
+---
+title: "Short Title of Solved Problem and Solution"
+status: proposed # or accepted
+---
 
 ## Context and Problem Statement
 

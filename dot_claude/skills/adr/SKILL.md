@@ -1,28 +1,27 @@
 ---
 name: adr
-description: Manage Architecture Decision Records and ADR-aligned development. Use when user says "we should use", "let's go with", asks "why did we choose X?", implements a feature that may have an ADR, updates ADR status, or needs to check alignment with existing decisions.
+description: Manage Architecture Decision Records and ADR-aligned development. Use when user says "we should use", "let's go with", asks "why did we choose X?", implements a feature that may have an ADR, accepts, supersedes, or deprecates an ADR, or needs to check alignment with existing decisions.
 ---
 
 # Architecture Decision Records
 
 Keep a record of why decisions were made, and keep development aligned with it.
 
+Prefer the project's convention. Otherwise, use the following:
+
 ## Files
 
-- Use the project's existing ADR directory: `docs/adr/`, `docs/ADR/`,
-  `doc/adr/`, `doc/architecture/decisions/`, `adr/`, or `ADR/`. If there is
-  none, create `docs/ADR/`.
-- Follow the naming of the existing ADRs. If there are none, use
-  `YYYYMMDD-HHMMSS-slug.md`.
-- When an ADR is deprecated or superseded, update its status and `git mv` it to
-  the same name with a `_` prefix. That sorts inactive ADRs apart from active
-  ones while keeping their history.
+- Name ADRs `docs/adr/{{slug}}.md`.
+- Keep only active ADRs in the tree. When one is deprecated or superseded,
+  `git rm` it and explain why in the commit message, naming the successor if any.
+- To find past decisions, use
+  `git log --diff-filter=D --no-renames --name-only -- docs/adr/`.
 
 ## Writing
 
-Use `template.md`. Check for an existing ADR on the topic first, because the new
-one may need to supersede it. Ask the user about drivers and options you cannot
-infer instead of inventing them.
+Use `template.md`. Supersede or deprecate existing ADRs when their decisions no
+longer hold. Ask the user about drivers and options you cannot infer instead of
+inventing them.
 
 ## Developing against ADRs
 
