@@ -1,6 +1,6 @@
 # MADR Template
 
-Use this structure for all ADRs:
+Drop sections that have nothing to say:
 
 ```markdown
 ---
@@ -77,16 +77,3 @@ status: proposed # or accepted
 
 [Links to related ADRs, documentation, or external resources. Implementation timeline if relevant.]
 ```
-
-## Section Guidance
-
-| Section | Purpose | Tips |
-|---------|---------|------|
-| **Status** | Track lifecycle | Start as "proposed", update when implemented |
-| **Context** | Explain the situation | Focus on WHY this decision is needed NOW |
-| **Decision Drivers** | List constraints | These justify the final choice |
-| **Considered Options** | Show alternatives | At least 2 genuine options |
-| **Decision Outcome** | State the choice | Link back to drivers |
-| **Consequences** | Document trade-offs | Include negatives honestly |
-| **Confirmation** | Define success | How will you know it worked? |
-| **Pros/Cons** | Detailed analysis | Compare options fairly |
