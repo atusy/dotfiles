@@ -1,11 +1,15 @@
 ---
 name: adr
-description: Manage Architecture Decision Records and ADR-aligned development. Use when user says "we should use", "let's go with", asks "why did we choose X?", implements a feature that may have an ADR, accepts, supersedes, or deprecates an ADR, or needs to check alignment with existing decisions.
+description: Manage Architecture Decision Records and ADR-aligned development. Use when the user makes an architectural decision ("we should use X", "let's go with X"), asks "why did we choose X?", implements a feature that may have an ADR, accepts, supersedes, or deprecates an ADR, or needs to check alignment with existing decisions. Not for spec decisions about what the system does.
 ---
 
 # Architecture Decision Records
 
 Keep a record of why decisions were made, and keep development aligned with it.
+
+An ADR sets an architectural goal to achieve. It does not describe the current
+state, and it is not the place to decide specs: what the system does belongs in
+the spec, which is descriptive.
 
 Prefer the project's convention. Otherwise, use the following:
 
