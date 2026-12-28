@@ -16,7 +16,8 @@ Prefer the project's convention. Otherwise, use the following:
 ## Files
 
 - Name ADRs `docs/adr/{{slug}}.md`.
-- Keep only active ADRs in the tree. When one is deprecated or superseded,
+- Keep only active ADRs in the tree, so that any ADR found there can be followed
+  without checking whether it still holds. When one is deprecated or superseded,
   `git rm` it and explain why in the commit message, naming the successor if any.
 - To find past decisions, use
   `git log --diff-filter=D --no-renames --name-only -- docs/adr/`.
@@ -29,7 +30,7 @@ inventing them.
 
 ## Developing against ADRs
 
-- Before implementing, look for active ADRs in the area and follow their
+- Before implementing, look for ADRs in the area and follow their
   constraints. Mention the ADR in the commits that implement it.
 - When the implementation is complete, change the status from proposed to
   accepted.
