@@ -16,6 +16,11 @@ return {
 						win_opts = { winfixwidth = false },
 					},
 				},
+				ui = {
+					hidden_items = {
+						always_visible = { "/%.agents$" },
+					},
+				},
 			})
 		end,
 	},
