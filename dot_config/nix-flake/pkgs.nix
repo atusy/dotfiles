@@ -136,6 +136,7 @@ in
     # https://github.com/BatteredBunny/brew-nix
     pkgs.brewCasks.bitwarden
     pkgs.brewCasks.chatgpt
+    pkgs.brewCasks.handy # pkgs.handy has no cached aarch64-darwin binary, so it builds locally
     pkgs.brewCasks.keycastr
     pkgs.brewCasks.libreoffice
     pkgs.brewCasks.slack
