@@ -8,7 +8,6 @@
 let
   common = [
     pkgs.agent-browser
-    pkgs.avahi
     pkgs.bash
     pkgs.bat
     pkgs.bitwarden-cli
@@ -40,7 +39,6 @@ let
     pkgs.go-task
     pkgs.gojq
     pkgs.google-cloud-sdk
-    pkgs.grpcurl
     pkgs.htop
     pkgs.hyperfine
     pkgs.jq
@@ -51,7 +49,6 @@ let
     pkgs-master.mise
     pkgs.neovim # nightly
     pkgs.neovim-remote
-    pkgs.ninja
     pkgs.nix-direnv
     pkgs.nodejs
     # pkgs.ollama
@@ -69,7 +66,6 @@ let
     pkgs.typst
     pkgs.uv
     pkgs.watch
-    pkgs.wget2
     pkgs.zoxide
 
     # language servers
@@ -92,7 +88,6 @@ let
     # formatters/linters
     # pkgs.actionlint
     pkgs.air-formatter
-    pkgs.checkmate
     pkgs.dprint
     pkgs.gotools
     pkgs.nixfmt
@@ -119,13 +114,10 @@ let
 in
 {
   x86_64-linux = common ++ [
-    pkgs.kitty
+    pkgs.avahi # mac has dns-sd
     pkgs.paru
   ];
   aarch64-darwin = common ++ [
-    pkgs.docker-compose
-    pkgs.mas
-    pkgs.terminal-notifier
   ];
 
   # Installed through system.appIdentity.apps to preserve macOS permissions.
