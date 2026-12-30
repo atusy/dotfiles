@@ -72,7 +72,6 @@ let
     pkgs.efm-langserver
     pkgs.fish-lsp
     pkgs.gopls
-    pkgs.lua-language-server
     pkgs.emmylua-ls
     pkgs.marksman
     pkgs.nixd
@@ -83,7 +82,6 @@ let
     pkgs.typescript
     pkgs.yaml-language-server
     pkgs.vscode-langservers-extracted # JSON, HTML, CSS, ESLint
-    pkgs.vtsls
 
     # formatters/linters
     # pkgs.actionlint
