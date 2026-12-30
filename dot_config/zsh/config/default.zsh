@@ -175,12 +175,6 @@ function my-zoxide-init() {
   fi
 }
 zsh-defer my-zoxide-init
-if command -v wget2 > /dev/null
-then
-  alias wget='wget2 -c' # resumable
-else
-  alias wget='wget -c' # resumable
-fi
 
 if [[ -n $NVIM_LISTEN_ADDRESS ]] && command -v nvr > /dev/null; then
   function man() {
