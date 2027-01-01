@@ -1,4 +1,4 @@
-# MADR Template
+# ADR Template
 
 Drop sections that have nothing to say:
 
@@ -10,25 +10,15 @@ status: proposed # or accepted
 
 ## Context and Problem Statement
 
-[Describe the context and problem in 2-3 sentences. What is the issue motivating this decision?]
+[What issue motivates this decision, and which constraints or priorities drive it? 2-3 sentences.]
 
-## Decision Drivers
+## Decision
 
-- [Driver 1: e.g., scalability requirements]
-- [Driver 2: e.g., team expertise]
-- [Driver 3: e.g., maintenance burden]
+[State the architectural goal to achieve, in a form that later work can follow.]
 
-## Considered Options
+Chosen over the alternatives because [justification based on the drivers above].
 
-1. [Option 1]
-2. [Option 2]
-3. [Option 3]
-
-## Decision Outcome
-
-**Chosen option**: "[Option N]", because [justification linking back to decision drivers].
-
-### Consequences
+## Consequences
 
 **Positive:**
 
@@ -44,11 +34,7 @@ status: proposed # or accepted
 
 - [Side effect that is neither clearly positive nor negative]
 
-### Confirmation
-
-[How will we verify this decision is implemented correctly? What tests, reviews, or metrics?]
-
-## Pros and Cons of the Options
+## Considered Options
 
 ### [Option 1]
 
