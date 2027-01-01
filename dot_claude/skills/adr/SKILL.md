@@ -24,9 +24,9 @@ Prefer the project's convention. Otherwise, use the following:
 
 ## Writing
 
-Use `template.md`. Supersede or deprecate existing ADRs when their decisions no
-longer hold. Ask the user about drivers and options you cannot infer instead of
-inventing them.
+Use `template.md`, dropping sections that have nothing to say. Supersede or
+deprecate existing ADRs when their decisions no longer hold. Ask the user about
+drivers and options you cannot infer instead of inventing them.
 
 ## Developing against ADRs
 

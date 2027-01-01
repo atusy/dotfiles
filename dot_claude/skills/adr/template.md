@@ -1,8 +1,3 @@
-# ADR Template
-
-Drop sections that have nothing to say:
-
-```markdown
 ---
 title: "Short Title of Solved Problem and Solution"
 status: proposed # or accepted
@@ -62,4 +57,3 @@ Chosen over the alternatives because [justification based on the drivers above].
 ## More Information
 
 [Links to related ADRs, documentation, or external resources. Implementation timeline if relevant.]
-```
